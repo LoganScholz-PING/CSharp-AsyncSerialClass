@@ -150,7 +150,7 @@ namespace helloOvercomingWindowsSerialDeficiencies
         }
 
         /// <summary>
-        /// Appends a newline character (ASCII 0x0D AKA \r) to the end of the data packet and then writes to Serial BaseStream asynchronously 
+        /// Appends a newline character (ASCII 0x0A AKA \n) to the end of the data packet and then writes to Serial BaseStream asynchronously 
         /// </summary>
         /// <param name="message"></param>
         /// <returns></returns>
@@ -170,10 +170,10 @@ namespace helloOvercomingWindowsSerialDeficiencies
 
             char[] trimChars = { '\r', '\n' };
             message = message.Trim(trimChars);
-            message = $"{message}\r";
 
             var data = new List<byte>();
             data.AddRange(Encoding.ASCII.GetBytes(message));
+            data.Add(0x0D); // CR
 
             // Write asynchronously to BaseStream
             await serialPort.BaseStream.WriteAsync(data.ToArray(), 0, data.Count);
